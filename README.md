@@ -45,3 +45,10 @@ Extras: `StopPicker.tsx`, `DataView.tsx`, `ui.tsx`, `ApiDocs.tsx`, `lib/client.t
 - `postman_collection.json` + `postman_environment.json` – Systems, Stop Search, Route Details, Departures, Journey Planning, Live Buses (+ local proxy requests)
 - `.env.local.example` – `RECLAIM_API_BASE`, `RECLAIM_MAPS_BASE`, `RECLAIM_SYSTEM_ID`, `RECLAIM_RT_NETWORK`
 - `scripts/capture-samples.mjs` – saves genuine response samples
+- ## Live Demo
+
+[Open Transit – Chennai Public Transport Assistant](https://transit-chennai-mtc.vercel.app)
+
+## GitHub Repository
+
+[View Source Code](https://github.com/suhainamujib/transit-chennai-mtc)
