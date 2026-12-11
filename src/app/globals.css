@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { background: #fff; color: #0B1F3A; }
+body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+@layer components {
+  .card { @apply rounded-xl border border-navy-100 bg-white shadow-sm; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-navy-500; }
+  .input { @apply w-full rounded-lg border border-navy-300 bg-white px-3 py-2 text-sm text-navy-900 placeholder-navy-500/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-navy-300 bg-white px-3 py-2 text-sm font-medium text-navy-800 transition hover:bg-navy-50; }
+  .badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold; }
+}
+.leaflet-container { font-family: inherit; }

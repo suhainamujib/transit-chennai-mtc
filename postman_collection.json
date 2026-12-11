@@ -1,0 +1,644 @@
+{
+  "info": {
+    "_postman_id": "transit-chennai-reclaim",
+    "name": "Transit Chennai - Reclaim Public Transit API",
+    "description": "Requests for the Reclaim transit API (no auth, 120 req/min/IP). Select the 'Transit Chennai (Reclaim API)' environment first.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Reclaim API (upstream)",
+      "item": [
+        {
+          "name": "1. Systems",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/systems?query=chennai",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "systems"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "chennai"
+                }
+              ]
+            },
+            "description": "Lists bus networks; find the entry with id mtc and see which features it supports."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Stop Search",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/stops?system={{systemId}}&q=central",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "stops"
+              ],
+              "query": [
+                {
+                  "key": "system",
+                  "value": "{{systemId}}"
+                },
+                {
+                  "key": "q",
+                  "value": "central"
+                }
+              ]
+            },
+            "description": "Find stops by name. Use a returned stop id in the next requests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Route Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/route?system={{systemId}}&route=21G",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "route"
+              ],
+              "query": [
+                {
+                  "key": "system",
+                  "value": "{{systemId}}"
+                },
+                {
+                  "key": "route",
+                  "value": "21G"
+                }
+              ]
+            },
+            "description": "One route by number: directions, ordered stops, trips/day, first/last bus, buses on it now."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Departures",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/departures?system={{systemId}}&stop=S00157",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departures"
+              ],
+              "query": [
+                {
+                  "key": "system",
+                  "value": "{{systemId}}"
+                },
+                {
+                  "key": "stop",
+                  "value": "S00157"
+                }
+              ]
+            },
+            "description": "Timetable from now plus live predicted arrivals if available. S00157 is a stop id seen in the live feed; replace with an id from request 2."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Journey Planning",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/plan?system={{systemId}}&from=S00157&to=S00026",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "plan"
+              ],
+              "query": [
+                {
+                  "key": "system",
+                  "value": "{{systemId}}"
+                },
+                {
+                  "key": "from",
+                  "value": "S00157"
+                },
+                {
+                  "key": "to",
+                  "value": "S00026"
+                }
+              ]
+            },
+            "description": "Fastest bus journeys between two stops (stop ids seen in the live feed; replace with ids from request 2). Optional: time=HH:MM, arrive_by=true, max=1..6."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6. Live Buses (GTFS-Realtime VehiclePositions JSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mapsUrl}}/{{rtNetwork}}/rt/vehicle_positions.json",
+              "host": [
+                "{{mapsUrl}}"
+              ],
+              "path": [
+                "{{rtNetwork}}",
+                "rt",
+                "vehicle_positions.json"
+              ],
+              "query": []
+            },
+            "description": "Real GPS of every tracked MTC bus. Large response (about 1 MB)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6b. Live Buses via transit API (one route)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/buses?system={{systemId}}&route=21G",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "buses"
+              ],
+              "query": [
+                {
+                  "key": "system",
+                  "value": "{{systemId}}"
+                },
+                {
+                  "key": "route",
+                  "value": "21G"
+                }
+              ]
+            },
+            "description": "Alternative: the transit API's own live-bus answer for one route."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7. Trip Updates (GTFS-Realtime)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{mapsUrl}}/{{rtNetwork}}/rt/trip_updates.json",
+              "host": [
+                "{{mapsUrl}}"
+              ],
+              "path": [
+                "{{rtNetwork}}",
+                "rt",
+                "trip_updates.json"
+              ],
+              "query": []
+            },
+            "description": "Predicted arrivals at upcoming stops. Optional extra."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Transit app proxy (run npm run dev first)",
+      "item": [
+        {
+          "name": "Local: systems",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{localUrl}}/api/systems?query=chennai",
+              "host": [
+                "{{localUrl}}"
+              ],
+              "path": [
+                "api",
+                "systems"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "chennai"
+                }
+              ]
+            },
+            "description": "This app's proxy"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Local: stops",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{localUrl}}/api/stops?q=central",
+              "host": [
+                "{{localUrl}}"
+              ],
+              "path": [
+                "api",
+                "stops"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "central"
+                }
+              ]
+            },
+            "description": "This app's proxy"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Local: routes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{localUrl}}/api/routes?route=21G",
+              "host": [
+                "{{localUrl}}"
+              ],
+              "path": [
+                "api",
+                "routes"
+              ],
+              "query": [
+                {
+                  "key": "route",
+                  "value": "21G"
+                }
+              ]
+            },
+            "description": "This app's proxy"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Local: departures",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{localUrl}}/api/departures?stop=S00157",
+              "host": [
+                "{{localUrl}}"
+              ],
+              "path": [
+                "api",
+                "departures"
+              ],
+              "query": [
+                {
+                  "key": "stop",
+                  "value": "S00157"
+                }
+              ]
+            },
+            "description": "This app's proxy"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Local: plan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{localUrl}}/api/plan?from=S00157&to=S00026",
+              "host": [
+                "{{localUrl}}"
+              ],
+              "path": [
+                "api",
+                "plan"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "S00157"
+                },
+                {
+                  "key": "to",
+                  "value": "S00026"
+                }
+              ]
+            },
+            "description": "This app's proxy"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Local: buses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{localUrl}}/api/buses?route=21G",
+              "host": [
+                "{{localUrl}}"
+              ],
+              "path": [
+                "api",
+                "buses"
+              ],
+              "query": [
+                {
+                  "key": "route",
+                  "value": "21G"
+                }
+              ]
+            },
+            "description": "This app's proxy (normalised GPS list)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON content-type', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('json'));",
+                  "pm.test('Body parses as JSON', () => pm.response.json());"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.reclaim.city/transit/v1"
+    },
+    {
+      "key": "mapsUrl",
+      "value": "https://maps.reclaim.city"
+    },
+    {
+      "key": "systemId",
+      "value": "mtc"
+    },
+    {
+      "key": "rtNetwork",
+      "value": "mapsv2"
+    },
+    {
+      "key": "localUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
